@@ -1,0 +1,13 @@
+{
+  "name": "p2w-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo meme: um RPG online onde tudo vem da loja de cash (e o cash é de mentira).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

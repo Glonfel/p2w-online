@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2W Online</title>
+<meta name="claude:search" content="P2W Online is a parody pixel-art MMO in Brazilian Portuguese where monsters give no experience and drop nothing, so every level, sword and title comes from a cash shop. Players top up joke cash through a fake payment screen that asks for no data, buy power, open loot boxes, climb a spenders ranking and pay a greedy GM to ban other players. A meme take on pay-to-win online games, drawn with Kenney's Tiny Dungeon pixel sprites.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Mapa do jogo"></canvas>
+
+<div id="hud" hidden>
+  <section id="me" class="panel">
+    <div class="who">
+      <canvas id="portrait" width="16" height="16"></canvas>
+      <div><b id="meName"></b><span id="meTitle"></span><span class="lv">Nível <b id="meLv">1</b></span></div>
+    </div>
+    <div class="bar hp"><i id="hpFill"></i><span id="hpTxt"></span></div>
+    <div class="bar xp" title="Monstros não dão EXP. Visite a Loja de Cash."><i></i><span>EXP 0,00%</span></div>
+    <p class="stats" id="meStats"></p>
+    <div id="buffs"></div>
+  </section>
+
+  <section id="wallet" class="panel">
+    <div class="cp"><span class="coin"></span><b id="cpTxt">0</b><small>Cash</small></div>
+    <button id="btnRecharge" class="btn hot pulse">RECARREGAR CASH</button>
+    <button id="btnShop" class="btn gold">Loja de Cash</button>
+    <p id="net" class="net"></p>
+  </section>
+
+  <section id="chat" class="panel">
+    <div id="chatLog" aria-live="polite"></div>
+    <form id="chatForm"><input id="chatIn" maxlength="80" placeholder="Enter pra falar (/ajuda)" autocomplete="off" enterkeyhint="send"></form>
+  </section>
+
+  <nav id="menu" class="panel">
+    <button data-w="inv">Inventário</button>
+    <button data-w="ban">Banir</button>
+    <button data-w="rank">Ranking</button>
+    <button data-w="ach">Conquistas</button>
+    <button data-w="opt">Opções</button>
+  </nav>
+</div>
+
+<div id="toasts"></div>
+<div id="layer"><div class="dim"></div></div>
+
+<div id="title">
+  <div class="box">
+    <h1>P2W<span>ONLINE</span></h1>
+    <p class="tag">Os monstros não dão nada. A loja dá tudo.</p>
+    <p class="srv" id="online">Procurando o servidor…</p>
+    <form id="newForm">
+      <label for="nameIn">Nome do personagem</label>
+      <input id="nameIn" maxlength="16" value="Guerreiro_F2P" autocomplete="off" spellcheck="false">
+      <div class="lookrow"><canvas id="titlePrev" width="20" height="20" aria-label="Seu personagem"></canvas>
+        <button type="button" class="btn" id="ccBtn">Criar visual</button></div>
+      <p id="titleErr" class="terr" hidden></p>
+      <button id="enterBtn" class="btn hot big">Entrar no servidor</button>
+      <p class="lead small">Sem senha, sem e-mail: este navegador guarda seu nome e seu progresso.</p>
+    </form>
+    <p class="fine">Jogo de brincadeira. O cash é de mentira: nenhuma recarga pede dados nem cobra dinheiro de verdade.</p>
+  </div>
+</div>
+
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
