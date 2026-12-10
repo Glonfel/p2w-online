@@ -113,7 +113,9 @@ function makeMap(seed) {
   box(PLAZA.x0, PLAZA.y0, PLAZA.x1, PLAZA.y1); box(3, 15, 44, 17); box(23, 3, 25, 28);
   for (let i = 0; i < MW * MH; i++) { const v = r(); grass[i] = v < 0.05 ? 2 : v < 0.17 ? 1 : 0; }
   const used = new Set(), at = (x, y, ref) => { used.add(y * MW + x); decor.push({ ref, x: x * TILE + 8, y: y * TILE + 15 }); };
-  const TREES = ['t4', 't16', 't28', 't5', 't4', 't16', 't3', 't15'];
+  // Whole trees only: Tiny Town 3 and 4 are pine tops without a trunk and look hollow on their own.
+  // The border draws from the first six (mostly green); the scattered ones use all eight.
+  const TREES = ['t16', 't28', 't5', 't16', 't28', 't15', 't27', 't5'];
   for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++)
     if (x < 2 || y < 2 || x >= MW - 2 || y >= MH - 1) at(x, y, TREES[Math.floor(r() * 6)]);
   const nearDirt = (x, y) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (dirt[(y + j) * MW + x + i]) return true; return false; };
