@@ -5,6 +5,8 @@ e dá pra banir qualquer jogador pagando o GM. O cash é de graça: a janela de 
 simula uma compra (cartão da mãe, Pix do vovô, um rim...). Nenhuma tela pede dados e nenhum
 dinheiro de verdade existe no jogo.
 
+**Jogue:** https://p2w-online.onrender.com (se ninguém jogou nos últimos 15 min, a primeira abertura leva ~1 min).
+
 - Login só com nome: sem senha, sem e-mail. O navegador guarda um código secreto que reserva o nome.
 - Criação de personagem: cabeça, corpo, pés, cor de cada parte, pele e acessório.
 - Mundo compartilhado: todo mundo no mesmo mapa, chat, ranking de quem gastou mais.
@@ -29,12 +31,15 @@ O servidor salva nomes, ranking e bans em `data.json` a cada 30 s e ao fechar.
 O servidor serve as páginas e o WebSocket (`/ws`) na mesma porta, então qualquer lugar que
 rode Node serve. Duas opções simples:
 
-**Render (grátis)**
-1. Suba esta pasta pra um repositório no GitHub.
-2. No Render: New → Web Service → escolha o repositório.
-3. Runtime Node, build `npm install`, start `npm start`. A porta vem da variável `PORT`, que o Render já define.
+**Render (grátis)**, que é onde o jogo está hoje
+1. Suba esta pasta pra um repositório público no GitHub.
+2. No Render: New → Web Service → aba **Public Git Repository** → URL do repositório.
+3. Runtime Node, região Virginia (a mais perto do Brasil), build `npm install`, start `npm start`.
+   Marque o plano **Free ($0)**: o padrão do formulário é um plano pago. A porta vem da variável `PORT`, que o Render já define.
 4. No plano grátis o servidor dorme depois de uns 15 min sem ninguém e demora ~1 min pra acordar.
    O disco não é permanente: nomes e ranking zeram quando ele reinicia. Pra um meme, tudo bem.
+5. Pra atualizar: `git push`, depois no painel do Render **Manual Deploy → Deploy latest commit**.
+   Repositório público ligado por URL não tem deploy automático.
 
 **Do seu PC, com túnel**
 1. `node server.js`
